@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Implement Kompetenzraster (competency grid) page with class/student selection and clickable 1-4 ratings per competency per subject, and Notenrechner (grade calculator) with weighted groups and average calculation.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Implement src/app/kompetenzraster/page.tsx: (1) Class selector dropdown at top. (2) When a class is selected, show all students in that class. (3) Subject selector to choose which subject's competency grid to view. (4) If no CompetencyGrid exists for the selected subject+grade, show a button to create one with default competencies (auto-generate sensible competencies per subject). (5) Display a grid/table: rows = competencies, columns = students. Each cell shows a clickable rating (1-4 scale, displayed as colored circles or buttons). Clicking cycles through 1->2->3->4->clear. (6) Show averages per student (bottom row) and per competency (right column). (7) Use competencyRatings from context to persist ratings. (8) Add a semester selector to support multiple semesters.",
     "Implement src/app/notenrechner/page.tsx: (1) Student selector (search/pick a student). (2) Subject selector. (3) Grade groups management: create groups like 'Klassenarbeiten' (weight 50%), 'Muendliche Mitarbeit' (weight 30%), 'Hausaufgaben' (weight 20%) with custom names and weights. (4) Within each group, add grade entries with description, value (1-6 scale), weight (relative within group), and date. (5) Show calculated weighted average per group and overall weighted average. (6) Visual display of the final grade. (7) All data persisted via gradeEntries and gradeGroups from context. (8) Validation that group weights should sum to 100% (show warning if not)."
@@ -21,5 +21,5 @@
     "Run npm run build and confirm it completes successfully with no TypeScript errors"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Build and lint pass cleanly. Kompetenzraster uses DEFAULT_COMPETENCIES inline data for auto-generation (4-6 per subject). Rating click cycles 1->2->3->4->clear using addCompetencyRating/updateCompetencyRating/deleteCompetencyRating. Notenrechner uses gradeGroups filtered by subjectId and gradeEntries filtered by studentId+subjectId+groupId. Unused GradeLevel import removed from kompetenzraster page. GradeEntry and GradeGroup types imported but only used for type annotations in notenrechner."
 }
