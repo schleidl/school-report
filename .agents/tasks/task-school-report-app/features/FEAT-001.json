@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "feat",
   "description": "Create the complete Next.js school report application (Zeugnissgenerator) for German primary school teachers. This includes project scaffolding, data models, student management UI, report generation with subject-based text building blocks (Textbausteine), and report preview/export. All UI text in German.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Step 1 - Project Setup: Initialize a Next.js 14 project with TypeScript, Tailwind CSS, App Router (src/ directory). Configure package.json with name 'school-report', set up tailwind.config.ts, tsconfig.json, next.config.ts. Add shadcn/ui for component library.",
     "Step 2 - Type Definitions: Create src/types/index.ts with TypeScript interfaces: Student (id, firstName, lastName, class, schoolYear), Subject (id, name), ReportEntry (subjectId, rating, textBlocks), SchoolReport (id, studentId, schoolYear, semester, entries, generalComments, createdAt, updatedAt).",
@@ -28,5 +28,5 @@
     "Run npm run lint (if configured) and confirm no errors"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Used Next.js 16 (latest via create-next-app) instead of 14 as it is what npx create-next-app@latest provides. Tailwind CSS v4 with shadcn/ui v4. ESLint is very strict in this setup (react-hooks/set-state-in-effect, react-hooks/refs rules) so used useSyncExternalStore for localStorage state management instead of useState+useEffect pattern. Build and lint both pass cleanly."
 }
