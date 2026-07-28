@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement the Verwaltung (Management) section: School Settings, Class Management, Teacher Management, and enhanced Student Management. This includes the admin-facing pages for configuring the school, managing classes with grade levels, assigning teachers to classes, and importing students.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "1. Implement /verwaltung/einstellungen page: School settings form with fields for school name, address (street, city, postal code), Bundesland selection (BW, NRW, RLP) with dropdown, school type selection (Grundschule, Gemeinschaftsschule, Werkrealschule, SBBZ), current school year (e.g. 2024/2025), current semester (1. Halbjahr / 2. Halbjahr). Save to localStorage via context. Only visible to Schulleitung role.",
     "2. Implement /verwaltung/lehrkraefte page: Teacher management CRUD. Form with firstName, lastName, email, role selector (Schulleitung/Klassenleitung/Fachlehrkraft), subject assignment (multi-select from SUBJECTS list for Fachlehrkraft), class assignment (for Klassenleitung). Display teacher list in a table with role badges. Edit and delete actions.",

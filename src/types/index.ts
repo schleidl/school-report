@@ -10,6 +10,7 @@ export interface Student {
 export interface Subject {
   id: string;
   name: string;
+  active?: boolean;
 }
 
 export interface ReportEntry {

@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import {
   Student,
+  Subject,
   SchoolReport,
   Teacher,
   SchoolSettings,
@@ -31,6 +32,8 @@ import {
   saveSchoolSettings,
   getClasses,
   saveClasses,
+  getSubjects,
+  saveSubjects,
   getCompetencyGrids,
   saveCompetencyGrids,
   getCompetencyRatings,
@@ -45,6 +48,7 @@ import {
   saveCorrections,
   generateId,
 } from "./store";
+import { SUBJECTS } from "./subjects";
 
 // ============================================================
 // External store helpers - one per entity type
@@ -86,6 +90,16 @@ const studentsStore = createListStore<Student>(getStudents, saveStudents);
 const reportsStore = createListStore<SchoolReport>(getReports, saveReports);
 const teachersStore = createListStore<Teacher>(getTeachers, saveTeachers);
 const classesStore = createListStore<SchoolClass>(getClasses, saveClasses);
+const subjectsStore = createListStore<Subject>(() => {
+  const saved = getSubjects();
+  if (saved.length === 0) {
+    // Initialize with default subjects
+    const defaults = SUBJECTS.map((s) => ({ ...s, active: true }));
+    saveSubjects(defaults);
+    return defaults;
+  }
+  return saved;
+}, saveSubjects);
 const competencyGridsStore = createListStore<CompetencyGrid>(getCompetencyGrids, saveCompetencyGrids);
 const competencyRatingsStore = createListStore<StudentCompetencyRating>(getCompetencyRatings, saveCompetencyRatings);
 const gradeEntriesStore = createListStore<GradeEntry>(getGradeEntries, saveGradeEntries);
@@ -189,6 +203,12 @@ interface AppContextType {
   updateClass: (schoolClass: SchoolClass) => void;
   deleteClass: (id: string) => void;
 
+  // Subjects
+  subjects: Subject[];
+  addSubject: (subject: Omit<Subject, "id">) => void;
+  updateSubject: (subject: Subject) => void;
+  deleteSubject: (id: string) => void;
+
   // Competency Grids
   competencyGrids: CompetencyGrid[];
   addCompetencyGrid: (grid: Omit<CompetencyGrid, "id">) => void;
@@ -256,6 +276,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     classesStore.subscribe,
     classesStore.getSnapshot,
     classesStore.getServerSnapshot
+  );
+
+  const subjects = useSyncExternalStore(
+    subjectsStore.subscribe,
+    subjectsStore.getSnapshot,
+    subjectsStore.getServerSnapshot
   );
 
   const competencyGrids = useSyncExternalStore(
@@ -391,6 +417,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     classesStore.set((prev) => prev.filter((c) => c.id !== id));
   }, []);
 
+  // Subject operations
+  const addSubject = useCallback((subjectData: Omit<Subject, "id">) => {
+    const newSubject: Subject = { ...subjectData, id: generateId() };
+    subjectsStore.set((prev) => [...prev, newSubject]);
+  }, []);
+
+  const updateSubject = useCallback((subject: Subject) => {
+    subjectsStore.set((prev) => prev.map((s) => (s.id === subject.id ? subject : s)));
+  }, []);
+
+  const deleteSubject = useCallback((id: string) => {
+    subjectsStore.set((prev) => prev.filter((s) => s.id !== id));
+  }, []);
+
   // Competency Grid operations
   const addCompetencyGrid = useCallback((gridData: Omit<CompetencyGrid, "id">) => {
     const newGrid: CompetencyGrid = { ...gridData, id: generateId() };
@@ -516,6 +556,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         addClass,
         updateClass,
         deleteClass,
+
+        subjects,
+        addSubject,
+        updateSubject,
+        deleteSubject,
 
         competencyGrids,
         addCompetencyGrid,

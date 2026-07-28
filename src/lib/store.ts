@@ -1,5 +1,6 @@
 import {
   Student,
+  Subject,
   SchoolReport,
   Teacher,
   SchoolSettings,
@@ -17,6 +18,7 @@ const REPORTS_KEY = "school-report-reports";
 const TEACHERS_KEY = "school-report-teachers";
 const SCHOOL_SETTINGS_KEY = "school-report-school-settings";
 const CLASSES_KEY = "school-report-classes";
+const SUBJECTS_KEY = "school-report-subjects";
 const COMPETENCY_GRIDS_KEY = "school-report-competency-grids";
 const COMPETENCY_RATINGS_KEY = "school-report-competency-ratings";
 const GRADE_ENTRIES_KEY = "school-report-grade-entries";
@@ -90,6 +92,15 @@ export function getClasses(): SchoolClass[] {
 
 export function saveClasses(classes: SchoolClass[]): void {
   saveItems(CLASSES_KEY, classes);
+}
+
+// Subjects
+export function getSubjects(): Subject[] {
+  return getItems<Subject>(SUBJECTS_KEY);
+}
+
+export function saveSubjects(subjects: Subject[]): void {
+  saveItems(SUBJECTS_KEY, subjects);
 }
 
 // Competency Grids
