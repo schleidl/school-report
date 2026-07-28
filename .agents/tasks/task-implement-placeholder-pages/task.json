@@ -2,7 +2,7 @@
   "task_id": "task-implement-placeholder-pages",
   "task_description": "Implement all placeholder pages with full working functionality: klickfix (text building blocks), formfix (assessment helper), tauschfix (shared pool), kompetenzraster (competency grid), notenrechner (grade calculator), archiv (report archive), and korrektur (correction workflow).",
   "status": "completed",
-  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
   "blocked_reason": null,
   "verification": {
     "build": "pass",
