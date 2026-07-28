@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Implement the enhanced Textbausteine system: klickfix (expanded text building blocks per subject/competency/level), formfix (formulation helper for Lern- und Sozialverhalten), and tauschfix (shared text block pool). This massively expands the text block library and adds the social/learning behavior assessment tool.",
+  "status": "in_progress",
+  "steps": [
+    "1. Massively expand src/lib/textbausteine.ts: Restructure to organize blocks by subject, then by competency area within each subject, then by performance level. For Grundschule subjects, add comprehensive text blocks: Deutsch (Lesen, Schreiben, Sprechen und Zuhoeren, Sprache untersuchen - at least 8 blocks per area per level), Mathematik (Zahlen und Operationen, Raum und Form, Groessen und Messen, Daten und Zufall - at least 6 per area per level), Sachunterricht (Natur, Technik, Gesellschaft, Raum, Zeit - at least 4 per area per level), Englisch (Hoerverstehen, Sprechen, Lesen, Schreiben - at least 4 per area per level), Kunst, Musik, Sport, Religion/Ethik (at least 4 per level each). Add competencyArea field to Textbaustein type. Target at least 300+ total blocks as a representative set.",
+    "2. Create src/lib/formfix-data.ts: Define formfix categories and assessment options for Lern- und Sozialverhalten. Categories: Arbeitsverhalten (subcategories: Anstrengungsbereitschaft, Ausdauer, Zuverlaessigkeit, Sorgfalt, Selbststaendigkeit), Sozialverhalten (subcategories: Kooperationsfaehigkeit, Konfliktfaehigkeit, Hilfsbereitschaft, Ruecksichtnahme, Verantwortungsbewusstsein). Each subcategory has 4 assessment levels with pre-written text fragments that can be clicked to compose a full assessment paragraph.",
+    "3. Implement /textbausteine/klickfix page: Browse text blocks organized by subject -> competency area -> performance level. Click to copy/insert. Include a search/filter functionality. Show blocks in a card grid with click-to-copy buttons. Allow teachers to add their own custom blocks (saved to localStorage). Include grade-level filter (Klasse 1-4) where applicable.",
+    "4. Implement /textbausteine/formfix page: Interactive formulation helper for Arbeitsverhalten and Sozialverhalten. Display categories as expandable sections. Each subcategory shows clickable assessment options at different levels. As teachers click options, a preview text builds up in a live preview area. Include a gender toggle (er/sie) that adjusts pronouns in generated text. Copy-to-clipboard button for the generated text.",
+    "5. Implement /textbausteine/tauschfix page: Shared text block pool interface. Show all shared blocks in a browsable/searchable list grouped by subject. Teachers can mark their own blocks as 'shared'. Other teachers can browse, search, and copy shared blocks. Show author name and usage count. Include filtering by subject, competency area, and performance level."
+  ],
+  "acceptance_criteria": [
+    "npm run build passes with no errors",
+    "klickfix page displays 300+ text blocks organized by subject and competency area",
+    "Text blocks can be filtered by performance level and searched",
+    "formfix page generates coherent German text for Arbeitsverhalten and Sozialverhalten from clicked options",
+    "formfix gender toggle correctly adjusts pronouns (er/sie, sein/ihr, etc.)",
+    "tauschfix page shows shared text blocks with search and filter capabilities",
+    "Custom text blocks can be added and persisted",
+    "All UI text is in German"
+  ],
+  "verification": [
+    "Run npm run build and confirm zero errors",
+    "Run npm run lint and confirm no critical linting errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
