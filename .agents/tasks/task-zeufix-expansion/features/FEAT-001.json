@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-001",
+  "type": "refactor",
+  "description": "Expand type system, data layer, and navigation to support the full Zeufix feature set. This is the foundation that all other features build on: new types for roles, school settings, classes, teachers, competency grids, grades, corrections, archive, and shared text blocks. Refactor the store and context to handle all new entity types. Replace the simple top-nav with a comprehensive sidebar navigation matching Zeufix's structure.",
+  "status": "in_progress",
+  "steps": [
+    "1. Expand src/types/index.ts with new interfaces: Teacher (id, firstName, lastName, email, role: 'schulleitung'|'klassenleitung'|'fachlehrkraft', subjects: string[], classIds: string[]), SchoolSettings (id, schoolName, address, city, postalCode, state: 'BW'|'NRW'|'RLP', schoolType: 'grundschule'|'gemeinschaftsschule'|'werkrealschule'|'sbbz', schoolYear, semester), SchoolClass (id, name, grade: 1|2|3|4, schoolYear, classTeacherId, studentIds: string[]), CompetencyGrid (id, name, grade, subjectId, competencies: Competency[]), Competency (id, name, description, category), StudentCompetencyRating (studentId, competencyId, rating: 1-4, semester), GradeEntry (id, studentId, subjectId, description, value, weight, groupId, date), GradeGroup (id, name, subjectId, weight), SharedTextBlock (extends Textbaustein with authorId, schoolId, isShared, category, competencyArea), CorrectionComment (id, reportId, field, comment, authorId, resolved, createdAt), ReportStatus type ('draft'|'submitted'|'in_correction'|'approved'|'archived'). Update SchoolReport to include status field. Update Student to include classId field.",
+    "2. Refactor src/lib/store.ts to add CRUD operations for all new entity types: teachers, schoolSettings, classes, competencyGrids, studentCompetencyRatings, gradeEntries, gradeGroups, sharedTextBlocks, corrections. Each entity type gets its own localStorage key and getter/setter functions.",
+    "3. Refactor src/lib/context.tsx to expose all new entity types and operations through the React context. Add providers for: teachers, schoolSettings, classes, competencyGrids, ratings, grades, sharedTextBlocks, corrections. Follow the existing useSyncExternalStore pattern for each.",
+    "4. Create a new sidebar navigation component at src/components/Sidebar.tsx that replaces the top-nav. Structure: Dashboard/Home, Verwaltung (expandable: Klassen, Schueler, Lehrkraefte, Faecher, Schuleinstellungen), LEBs/Zeugnisse (expandable: Erstellen, Uebersicht, Korrektur), Textbausteine (expandable: klickfix, formfix, tauschfix), Kompetenzraster, Notenrechner, Archiv. Use lucide-react icons. Include role-based visibility (Schulleitung sees all, Klassenleitung sees classes/students/reports/textbausteine/kompetenzraster/notenrechner, Fachlehrkraft sees only subjects/textbausteine/notenrechner). Include a role switcher dropdown at the top of the sidebar for demo purposes.",
+    "5. Update src/app/layout.tsx to use the new sidebar layout with a collapsible sidebar on the left and main content area on the right. Keep it responsive (sidebar hidden on mobile with a toggle button).",
+    "6. Create all new page route stubs (just basic page.tsx with a heading and placeholder content) for: /verwaltung/klassen, /verwaltung/schueler, /verwaltung/lehrkraefte, /verwaltung/faecher, /verwaltung/einstellungen, /zeugnis/korrektur, /textbausteine/klickfix, /textbausteine/formfix, /textbausteine/tauschfix, /kompetenzraster, /notenrechner, /archiv.",
+    "7. Remove the old src/components/Navigation.tsx top-nav component. Update the home page (src/app/page.tsx) dashboard to show more comprehensive stats (teachers, classes, reports by status) and role-appropriate quick actions."
+  ],
+  "acceptance_criteria": [
+    "npm run build passes with no errors",
+    "All new route stubs are accessible and render without errors",
+    "The sidebar navigation displays with proper hierarchy and icons",
+    "Role switcher changes which nav items are visible",
+    "All new types are properly exported from src/types/index.ts",
+    "The context provides CRUD for all new entity types",
+    "The existing student and report functionality still works (backwards compatible)"
+  ],
+  "verification": [
+    "Run npm run build and confirm zero errors",
+    "Run npm run lint and confirm no critical linting errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

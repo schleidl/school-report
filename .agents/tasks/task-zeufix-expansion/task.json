@@ -1,0 +1,7 @@
+{
+  "task_id": "task-zeufix-expansion",
+  "task_description": "Expand the school-report Next.js application to mirror the full feature set of Zeufix (zeufix.de). This includes: role-based access (Schulleitung/Klassenleitung/Fachlehrkraft), school settings with state selection, comprehensive class/teacher/student management, expanded text building blocks (klickfix with 300+ blocks), formfix formulation helper for Lern- und Sozialverhalten, tauschfix shared text pool, Kompetenzraster with click-to-rate, Notenrechner with weighted grade calculation, enhanced report creation with state-specific formatting, correction workflow, archive, and AI support placeholders. All UI in German, using Next.js App Router, TypeScript, Tailwind CSS v4, shadcn/ui, and localStorage persistence.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null
+}

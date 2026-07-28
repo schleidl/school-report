@@ -50,6 +50,7 @@ export function ReportEditor() {
       semester,
       entries,
       generalComments,
+      status: "draft",
     });
 
     router.push("/zeugnis");

@@ -1,38 +1,152 @@
-import { Student, SchoolReport } from "@/types";
+import {
+  Student,
+  SchoolReport,
+  Teacher,
+  SchoolSettings,
+  SchoolClass,
+  CompetencyGrid,
+  StudentCompetencyRating,
+  GradeEntry,
+  GradeGroup,
+  SharedTextBlock,
+  CorrectionComment,
+} from "@/types";
 
 const STUDENTS_KEY = "school-report-students";
 const REPORTS_KEY = "school-report-reports";
+const TEACHERS_KEY = "school-report-teachers";
+const SCHOOL_SETTINGS_KEY = "school-report-school-settings";
+const CLASSES_KEY = "school-report-classes";
+const COMPETENCY_GRIDS_KEY = "school-report-competency-grids";
+const COMPETENCY_RATINGS_KEY = "school-report-competency-ratings";
+const GRADE_ENTRIES_KEY = "school-report-grade-entries";
+const GRADE_GROUPS_KEY = "school-report-grade-groups";
+const SHARED_TEXT_BLOCKS_KEY = "school-report-shared-text-blocks";
+const CORRECTIONS_KEY = "school-report-corrections";
 
-export function getStudents(): Student[] {
+// Generic helpers
+function getItems<T>(key: string): T[] {
   if (typeof window === "undefined") return [];
-  const data = localStorage.getItem(STUDENTS_KEY);
+  const data = localStorage.getItem(key);
   if (!data) return [];
   try {
-    return JSON.parse(data) as Student[];
+    return JSON.parse(data) as T[];
   } catch {
     return [];
   }
+}
+
+function saveItems<T>(key: string, items: T[]): void {
+  localStorage.setItem(key, JSON.stringify(items));
+}
+
+// Students
+export function getStudents(): Student[] {
+  return getItems<Student>(STUDENTS_KEY);
 }
 
 export function saveStudents(students: Student[]): void {
-  localStorage.setItem(STUDENTS_KEY, JSON.stringify(students));
+  saveItems(STUDENTS_KEY, students);
 }
 
+// Reports
 export function getReports(): SchoolReport[] {
-  if (typeof window === "undefined") return [];
-  const data = localStorage.getItem(REPORTS_KEY);
-  if (!data) return [];
-  try {
-    return JSON.parse(data) as SchoolReport[];
-  } catch {
-    return [];
-  }
+  return getItems<SchoolReport>(REPORTS_KEY);
 }
 
 export function saveReports(reports: SchoolReport[]): void {
-  localStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
+  saveItems(REPORTS_KEY, reports);
 }
 
+// Teachers
+export function getTeachers(): Teacher[] {
+  return getItems<Teacher>(TEACHERS_KEY);
+}
+
+export function saveTeachers(teachers: Teacher[]): void {
+  saveItems(TEACHERS_KEY, teachers);
+}
+
+// School Settings
+export function getSchoolSettings(): SchoolSettings | null {
+  if (typeof window === "undefined") return null;
+  const data = localStorage.getItem(SCHOOL_SETTINGS_KEY);
+  if (!data) return null;
+  try {
+    return JSON.parse(data) as SchoolSettings;
+  } catch {
+    return null;
+  }
+}
+
+export function saveSchoolSettings(settings: SchoolSettings): void {
+  localStorage.setItem(SCHOOL_SETTINGS_KEY, JSON.stringify(settings));
+}
+
+// Classes
+export function getClasses(): SchoolClass[] {
+  return getItems<SchoolClass>(CLASSES_KEY);
+}
+
+export function saveClasses(classes: SchoolClass[]): void {
+  saveItems(CLASSES_KEY, classes);
+}
+
+// Competency Grids
+export function getCompetencyGrids(): CompetencyGrid[] {
+  return getItems<CompetencyGrid>(COMPETENCY_GRIDS_KEY);
+}
+
+export function saveCompetencyGrids(grids: CompetencyGrid[]): void {
+  saveItems(COMPETENCY_GRIDS_KEY, grids);
+}
+
+// Student Competency Ratings
+export function getCompetencyRatings(): StudentCompetencyRating[] {
+  return getItems<StudentCompetencyRating>(COMPETENCY_RATINGS_KEY);
+}
+
+export function saveCompetencyRatings(ratings: StudentCompetencyRating[]): void {
+  saveItems(COMPETENCY_RATINGS_KEY, ratings);
+}
+
+// Grade Entries
+export function getGradeEntries(): GradeEntry[] {
+  return getItems<GradeEntry>(GRADE_ENTRIES_KEY);
+}
+
+export function saveGradeEntries(entries: GradeEntry[]): void {
+  saveItems(GRADE_ENTRIES_KEY, entries);
+}
+
+// Grade Groups
+export function getGradeGroups(): GradeGroup[] {
+  return getItems<GradeGroup>(GRADE_GROUPS_KEY);
+}
+
+export function saveGradeGroups(groups: GradeGroup[]): void {
+  saveItems(GRADE_GROUPS_KEY, groups);
+}
+
+// Shared Text Blocks
+export function getSharedTextBlocks(): SharedTextBlock[] {
+  return getItems<SharedTextBlock>(SHARED_TEXT_BLOCKS_KEY);
+}
+
+export function saveSharedTextBlocks(blocks: SharedTextBlock[]): void {
+  saveItems(SHARED_TEXT_BLOCKS_KEY, blocks);
+}
+
+// Corrections
+export function getCorrections(): CorrectionComment[] {
+  return getItems<CorrectionComment>(CORRECTIONS_KEY);
+}
+
+export function saveCorrections(corrections: CorrectionComment[]): void {
+  saveItems(CORRECTIONS_KEY, corrections);
+}
+
+// ID generation
 export function generateId(): string {
   return crypto.randomUUID();
 }

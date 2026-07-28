@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navigation } from "@/components/Navigation";
+import { Sidebar } from "@/components/Sidebar";
 import { AppProvider } from "@/lib/context";
 
 const geistSans = Geist({
@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Zeugnissgenerator - Grundschule",
+  title: "Zeufix - Zeugnissgenerator fuer die Grundschule",
   description:
     "Zeugnissgenerator fuer Grundschullehrkraefte - Erstellen Sie individuelle Schulzeugnisse mit Textbausteinen",
 };
@@ -30,11 +30,13 @@ export default function RootLayout({
       lang="de"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full">
         <AppProvider>
-          <Navigation />
-          <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            {children}
+          <Sidebar />
+          <main className="md:pl-64">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pt-14 md:pt-8">
+              {children}
+            </div>
           </main>
         </AppProvider>
       </body>

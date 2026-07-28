@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Implement the Kompetenzraster (competency grids), Notenrechner (grade calculator), and enhanced report creation with state-specific formatting, correction workflow, and archive. This covers the assessment tools and the complete report lifecycle.",
+  "status": "pending",
+  "steps": [
+    "1. Implement /kompetenzraster page: Competency grid management and rating interface. School admin can create/configure competency grids per grade level (Klasse 1-4) with both general competencies (Lern- und Sozialverhalten) and subject-specific competencies. Each competency has name, description, and category. Teachers can rate students on each competency (1=hervorragend to 4=Grundlagen noch nicht gesichert) with a click-to-rate interface (colored buttons/circles). Show summary view per student with average ratings. Results can be included as an appendix in the report.",
+    "2. Implement /notenrechner page: Grade calculator with groupings and weightings. Teachers can create grade groups per subject (e.g., 'Klassenarbeiten', 'Muendliche Mitarbeit', 'Tests'). Each group has a weight percentage. Individual grades within a group (1-6 scale or points). Automatic calculation of weighted average per group and overall subject grade. Display calculated grade prominently. 'In Zeugnis uebernehmen' button to transfer the calculated grade directly into the student's report entry for that subject.",
+    "3. Enhance the report creation flow (/zeugnis/neu and ReportEditor): Integrate klickfix text blocks directly into the editor (sidebar panel). Add formfix integration for Arbeitsverhalten/Sozialverhalten section at the top. Include competency grid summary as optional section. Add grade display from Notenrechner per subject. Support state-specific field requirements based on school settings (BW: Lernentwicklungsbericht format, NRW: Zeugnis format with fixed categories, RLP: Verbalbeurteilung). Add status workflow: Draft -> Submitted -> In Correction -> Approved.",
+    "4. Implement /zeugnis/korrektur page: Correction workflow for Schulleitung. List all reports with status 'submitted'. Click to open a report in review mode. Schulleitung can add inline correction comments on any section (highlight text, add comment). Mark report as 'approved' or 'needs revision' (sends back to draft). Show correction history. Track which corrections have been addressed.",
+    "5. Implement /archiv page: Archive view of all approved/finalized reports. Search by student name, class, school year, semester. Filter by status. View archived reports in read-only mode. Include PDF-ready print view with state-compliant formatting (basic CSS print layout matching official report structure for the configured Bundesland).",
+    "6. Update the /zeugnis overview page to show reports grouped by status (Entwurf, Eingereicht, In Korrektur, Genehmigt, Archiviert) with status badges and quick action buttons. Add bulk operations for Schulleitung (approve multiple, request corrections on multiple)."
+  ],
+  "acceptance_criteria": [
+    "npm run build passes with no errors",
+    "Competency grids can be created with competencies and students can be rated",
+    "Grade calculator computes weighted averages correctly",
+    "Report creation integrates text blocks, formfix, and competency grids",
+    "Reports follow a status workflow (draft -> submitted -> correction -> approved -> archived)",
+    "Correction page allows Schulleitung to add comments and approve/reject reports",
+    "Archive page shows all finalized reports with search/filter",
+    "Print view generates a clean, state-formatted layout",
+    "All UI text is in German"
+  ],
+  "verification": [
+    "Run npm run build and confirm zero errors",
+    "Run npm run lint and confirm no critical linting errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

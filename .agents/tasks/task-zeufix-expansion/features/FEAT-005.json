@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Implement the KI-Unterstuetzung (AI support) UI placeholders, polish the dashboard with role-specific views, and ensure all pages are fully functional and interconnected. Add the AI text generation placeholder UI and final integration testing via build.",
+  "status": "pending",
+  "steps": [
+    "1. Add KI-Unterstuetzung UI elements throughout the app: In the report editor, add an 'AI' button next to each text field that opens a dialog with options: 'Text aus Kompetenzraster generieren' (generates report text from competency ratings - shows placeholder/mock), 'Text verbessern' (improve existing text - shows placeholder), 'Text umformulieren' (rephrase text - shows placeholder). In the Textbausteine section, add 'Textbausteine mit KI generieren' button that shows a mock dialog for generating new blocks from prompts. All AI features show a clear 'KI-Vorschau' label and a note that this is a placeholder for future AI integration.",
+    "2. Polish the Dashboard (src/app/page.tsx) with role-specific views: Schulleitung sees school-wide stats (total students, teachers, classes, reports by status, pending corrections), quick links to settings and corrections. Klassenleitung sees their class stats, their students' reports status, quick access to create reports. Fachlehrkraft sees their subjects, grade overview, quick access to Notenrechner. Add recent activity feed showing latest report changes.",
+    "3. Ensure cross-page integration: From student list, link to their reports. From class view, link to class reports overview. From Notenrechner, link to transfer grades to specific reports. From Kompetenzraster, link to generate report text. Ensure the role switcher properly filters content on every page. Verify all navigation links work correctly.",
+    "4. Add visual polish and consistency: Ensure all pages use consistent Card layouts and spacing. Add proper empty states with helpful messages and action buttons for all list pages. Add loading states for data. Ensure responsive design works on mobile (sidebar collapses, forms stack). Add breadcrumb navigation for nested pages.",
+    "5. Final build verification: Run npm run build, fix any TypeScript errors, ensure all pages compile correctly. Run npm run lint and fix any critical issues. Verify the app has a cohesive feel with consistent German labeling throughout."
+  ],
+  "acceptance_criteria": [
+    "npm run build passes with zero errors",
+    "npm run lint passes with no critical errors",
+    "AI placeholder UI is present in report editor and textbausteine sections",
+    "Dashboard shows role-appropriate content based on the selected role",
+    "All pages are interconnected with proper navigation links",
+    "Empty states are shown when no data exists",
+    "The app is responsive and works on mobile viewport",
+    "All UI text is consistently in German throughout the entire application"
+  ],
+  "verification": [
+    "Run npm run build and confirm zero errors",
+    "Run npm run lint and confirm no critical linting errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

@@ -1,0 +1,32 @@
+{
+  "project_type": "Next.js 16 App Router application with TypeScript, Tailwind CSS v4, shadcn/ui (base-nova style)",
+  "language": "TypeScript",
+  "build_system": "npm with Next.js 16.2.12 (Turbopack). shadcn/ui uses @base-ui/react primitives.",
+  "test_framework": "No test framework currently configured. Verification via build only.",
+  "build_command": "npm run build",
+  "test_command": "npm run lint",
+  "verification_instructions": "Run npm run build and confirm no TypeScript or build errors. Run npm run lint for linting. The app uses all client-side components ('use client') with localStorage persistence.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "npm install (already done, node_modules present)",
+  "environment_constraints": "OPEN_INTERNET network mode. Node.js 22, npm available. No backend/database - localStorage only. Next.js 16 has docs in node_modules/next/dist/docs/ that should be consulted for API patterns.",
+  "contribution_requirements": "AGENTS.md warns that Next.js 16 has breaking changes from training data. Must check node_modules/next/dist/docs/ for current API conventions.",
+  "key_patterns": "1. All pages are 'use client' components. 2. State management via React Context (src/lib/context.tsx) with useSyncExternalStore for localStorage. 3. shadcn/ui components in src/components/ui/ use @base-ui/react primitives (NOT Radix). 4. UI entirely in German. 5. Subjects defined as static data in src/lib/subjects.ts. 6. Text building blocks in src/lib/textbausteine.ts with performance levels. 7. Types in src/types/index.ts. 8. Navigation is a simple top navbar.",
+  "relevant_files": [
+    "src/types/index.ts",
+    "src/lib/context.tsx",
+    "src/lib/store.ts",
+    "src/lib/subjects.ts",
+    "src/lib/textbausteine.ts",
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/components/Navigation.tsx",
+    "src/components/ReportEditor.tsx",
+    "src/components/SubjectEntry.tsx",
+    "src/components/TextBlockSelector.tsx",
+    "src/components/StudentForm.tsx",
+    "src/components/StudentList.tsx",
+    "components.json",
+    "package.json"
+  ],
+  "directory_structure": "src/app/ - Next.js App Router pages (/, /schueler, /zeugnis, /zeugnis/neu, /zeugnis/[id]). src/components/ - React components (Navigation, ReportEditor, forms, ui/). src/lib/ - utilities, data, state management. src/types/ - TypeScript interfaces. public/ - static assets."
+}

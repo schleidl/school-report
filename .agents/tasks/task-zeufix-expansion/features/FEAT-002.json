@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Implement the Verwaltung (Management) section: School Settings, Class Management, Teacher Management, and enhanced Student Management. This includes the admin-facing pages for configuring the school, managing classes with grade levels, assigning teachers to classes, and importing students.",
+  "status": "pending",
+  "steps": [
+    "1. Implement /verwaltung/einstellungen page: School settings form with fields for school name, address (street, city, postal code), Bundesland selection (BW, NRW, RLP) with dropdown, school type selection (Grundschule, Gemeinschaftsschule, Werkrealschule, SBBZ), current school year (e.g. 2024/2025), current semester (1. Halbjahr / 2. Halbjahr). Save to localStorage via context. Only visible to Schulleitung role.",
+    "2. Implement /verwaltung/lehrkraefte page: Teacher management CRUD. Form with firstName, lastName, email, role selector (Schulleitung/Klassenleitung/Fachlehrkraft), subject assignment (multi-select from SUBJECTS list for Fachlehrkraft), class assignment (for Klassenleitung). Display teacher list in a table with role badges. Edit and delete actions.",
+    "3. Implement /verwaltung/klassen page: Class management. Create classes with name (e.g. '3a'), grade level (1-4 for Grundschule), school year. Assign a Klassenleitung from teacher list. Show student count per class. Link to view students in that class.",
+    "4. Refactor /verwaltung/schueler (move from /schueler): Enhanced student management with class assignment. Students belong to a class. Add import capability - CSV upload to bulk-import students (firstName, lastName, class columns). Show students grouped by class. Keep existing edit/delete functionality.",
+    "5. Implement /verwaltung/faecher page: Subject management. Show the current subjects list (from subjects.ts) in a table. Allow adding custom subjects, editing subject names, toggling subjects active/inactive. Subjects are used throughout the app for reports, text blocks, grades."
+  ],
+  "acceptance_criteria": [
+    "npm run build passes with no errors",
+    "School settings form saves and persists data to localStorage",
+    "Teachers can be created with role assignment and subject/class associations",
+    "Classes can be created with grade levels and teacher assignments",
+    "Students can be assigned to classes and imported via CSV",
+    "Subject management allows adding/editing/toggling subjects",
+    "All forms have proper German labels and validation"
+  ],
+  "verification": [
+    "Run npm run build and confirm zero errors",
+    "Run npm run lint and confirm no critical linting errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
