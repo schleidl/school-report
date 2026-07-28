@@ -1,0 +1,24 @@
+{
+  "project_type": "Next.js 14 App Router with TypeScript - German school report generator for primary school teachers",
+  "language": "TypeScript",
+  "build_system": "npm with Next.js CLI",
+  "test_framework": "Next.js built-in build validation",
+  "build_command": "npm run build",
+  "test_command": "npm run build",
+  "verification_instructions": "Run npm run build to verify the application compiles without errors",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "npm install in the project root",
+  "environment_constraints": "Node.js v22 available, npm v11, pnpm v10, full internet access (OPEN_INTERNET)",
+  "contribution_requirements": "Greenfield project - no existing contribution guidelines",
+  "key_patterns": "Next.js 14 App Router, React Server Components, Tailwind CSS for styling, German language UI",
+  "relevant_files": [
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/app/schueler/page.tsx",
+    "src/app/zeugnis/page.tsx",
+    "src/components/",
+    "src/lib/",
+    "src/types/"
+  ],
+  "directory_structure": "Standard Next.js App Router structure with src/ directory, components in src/components/, types in src/types/, utility functions in src/lib/"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the complete Next.js school report application (Zeugnissgenerator) for German primary school teachers. This includes project scaffolding, data models, student management UI, report generation with subject-based text building blocks (Textbausteine), and report preview/export. All UI text in German.",
+  "status": "in_progress",
+  "steps": [
+    "Step 1 - Project Setup: Initialize a Next.js 14 project with TypeScript, Tailwind CSS, App Router (src/ directory). Configure package.json with name 'school-report', set up tailwind.config.ts, tsconfig.json, next.config.ts. Add shadcn/ui for component library.",
+    "Step 2 - Type Definitions: Create src/types/index.ts with TypeScript interfaces: Student (id, firstName, lastName, class, schoolYear), Subject (id, name), ReportEntry (subjectId, rating, textBlocks), SchoolReport (id, studentId, schoolYear, semester, entries, generalComments, createdAt, updatedAt).",
+    "Step 3 - Data Layer: Create src/lib/store.ts using localStorage-based persistence with React context (src/lib/context.tsx) for state management. Include predefined subjects for German primary school (Deutsch, Mathematik, Sachunterricht, Kunst, Musik, Sport, Religion/Ethik, Englisch). Create src/lib/textbausteine.ts with predefined German text building blocks organized by subject and performance level (sehr gut, gut, befriedigend, ausreichend).",
+    "Step 4 - Layout and Navigation: Create src/app/layout.tsx with a German-language sidebar/header navigation. Pages: Dashboard (Uebersicht), Schueler (students), Zeugnisse (reports). Use a clean, professional design with Tailwind CSS. Create src/components/Navigation.tsx.",
+    "Step 5 - Dashboard Page: Create src/app/page.tsx as the landing/dashboard showing summary stats (number of students, reports created, recent activity).",
+    "Step 6 - Student Management: Create src/app/schueler/page.tsx with a list of students and ability to add/edit/delete students. Create src/components/StudentForm.tsx for the add/edit form. Create src/components/StudentList.tsx for displaying students in a table.",
+    "Step 7 - Report Creation: Create src/app/zeugnis/page.tsx listing existing reports. Create src/app/zeugnis/neu/page.tsx for creating a new report - select student, select semester, then for each subject pick from predefined text building blocks (Textbausteine) or write custom text. Create src/components/ReportEditor.tsx as the main editor component, src/components/SubjectEntry.tsx for per-subject editing with text block suggestions, src/components/TextBlockSelector.tsx for choosing predefined text blocks.",
+    "Step 8 - Report Preview: Create src/app/zeugnis/[id]/page.tsx for viewing a completed report in a formatted, print-ready layout. Include a print button that uses window.print() with print-optimized CSS.",
+    "Step 9 - Final Polish: Ensure all pages are connected via navigation, localStorage persistence works across page reloads, add proper German metadata (page titles, descriptions), and ensure the build passes cleanly."
+  ],
+  "acceptance_criteria": [
+    "npm run build completes without errors",
+    "Application has working navigation between Dashboard, Schueler, and Zeugnisse pages",
+    "Students can be added and listed",
+    "Reports can be created by selecting a student and composing text per subject using predefined building blocks",
+    "Reports can be previewed in a print-ready format",
+    "All UI text is in German",
+    "Data persists in localStorage"
+  ],
+  "verification": [
+    "Run npm run build and confirm it succeeds with exit code 0",
+    "Run npm run lint (if configured) and confirm no errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
