@@ -113,6 +113,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const deleteStudent = useCallback((id: string) => {
     setStudentsData((prev) => prev.filter((s) => s.id !== id));
+    // Cascade delete: remove all reports associated with this student
+    setReportsData((prev) => prev.filter((r) => r.studentId !== id));
   }, []);
 
   const addReport = useCallback(

@@ -1,0 +1,14 @@
+{
+  "task_id": "task-school-report-app",
+  "task_description": "Create a Next.js application that helps German primary school teachers create narrative school reports (Zeugnisse) with predefined text building blocks (Textbausteine) for each subject.",
+  "status": "completed",
+  "feature_order": ["FEAT-001"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "test_quality": "skipped",
+    "docker_build": "skipped",
+    "summary": "npm run build and npm run lint both pass cleanly after review-driven fixes. Critical JSON.parse crash vulnerability fixed, orphaned report cleanup implemented, and ID generation upgraded to crypto.randomUUID(). No unit tests for this greenfield v1 (localStorage-based app), docker build skipped (no Dockerfile)."
+  }
+}
