@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "refactor",
   "description": "Expand type system, data layer, and navigation to support the full Zeufix feature set. This is the foundation that all other features build on: new types for roles, school settings, classes, teachers, competency grids, grades, corrections, archive, and shared text blocks. Refactor the store and context to handle all new entity types. Replace the simple top-nav with a comprehensive sidebar navigation matching Zeufix's structure.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "1. Expand src/types/index.ts with new interfaces: Teacher (id, firstName, lastName, email, role: 'schulleitung'|'klassenleitung'|'fachlehrkraft', subjects: string[], classIds: string[]), SchoolSettings (id, schoolName, address, city, postalCode, state: 'BW'|'NRW'|'RLP', schoolType: 'grundschule'|'gemeinschaftsschule'|'werkrealschule'|'sbbz', schoolYear, semester), SchoolClass (id, name, grade: 1|2|3|4, schoolYear, classTeacherId, studentIds: string[]), CompetencyGrid (id, name, grade, subjectId, competencies: Competency[]), Competency (id, name, description, category), StudentCompetencyRating (studentId, competencyId, rating: 1-4, semester), GradeEntry (id, studentId, subjectId, description, value, weight, groupId, date), GradeGroup (id, name, subjectId, weight), SharedTextBlock (extends Textbaustein with authorId, schoolId, isShared, category, competencyArea), CorrectionComment (id, reportId, field, comment, authorId, resolved, createdAt), ReportStatus type ('draft'|'submitted'|'in_correction'|'approved'|'archived'). Update SchoolReport to include status field. Update Student to include classId field.",
     "2. Refactor src/lib/store.ts to add CRUD operations for all new entity types: teachers, schoolSettings, classes, competencyGrids, studentCompetencyRatings, gradeEntries, gradeGroups, sharedTextBlocks, corrections. Each entity type gets its own localStorage key and getter/setter functions.",
@@ -26,5 +26,5 @@
     "Run npm run lint and confirm no critical linting errors"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Build and lint pass cleanly. All 19 routes render. The SchoolReport type now requires a status field - existing reports in localStorage without this field will still load but the status will be undefined (handled gracefully in the dashboard). The createListStore pattern in context.tsx works well for adding new entity types. The /schueler page continues to work unchanged as a backwards-compatible path alongside /verwaltung/schueler."
 }
