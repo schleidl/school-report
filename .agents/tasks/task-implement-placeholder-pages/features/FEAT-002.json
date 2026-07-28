@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Implement formfix (Formulierungshelfer) page for Lern- und Sozialverhalten assessment, and tauschfix (Textbaustein-Pool) page for shared text block browsing/sharing.",
+  "status": "pending",
+  "steps": [
+    "Implement src/app/textbausteine/formfix/page.tsx: Create a data structure (in a new file src/lib/formfix-data.ts or inline) containing categories and subcategories - Arbeitsverhalten (Selbststaendigkeit, Sorgfalt, Ausdauer, Zuverlaessigkeit, Konzentration) and Sozialverhalten (Hilfsbereitschaft, Konfliktfaehigkeit, Teamfaehigkeit, Respekt, Regelverhalten). For each subcategory, define 4 rating levels (sehr gut, gut, befriedigend, ausreichend) with pre-written assessment text templates. The page shows all categories with clickable rating buttons (4 levels). Clicking a rating fills in that subcategory's text. Show a live preview panel at the bottom assembling all selected formulations into a coherent assessment text paragraph. Include a copy-to-clipboard button.",
+    "Implement src/app/textbausteine/tauschfix/page.tsx: Show shared text blocks from the school pool (SharedTextBlock with isShared=true from context). Add filter controls: filter by subject (dropdown), competency area (dropdown based on selected subject), and performance level (buttons/tabs). Add search input for text search. Show blocks in a list/grid with author info. Add 'Teilen' button that lets user share their personal blocks (toggle isShared). Add 'Importieren' button on shared blocks that copies the block to the user's personal collection (creates new SharedTextBlock with isShared=false and current user as author). Show block count per filter."
+  ],
+  "acceptance_criteria": [
+    "formfix page shows Arbeitsverhalten and Sozialverhalten categories with 5 subcategories each",
+    "Clicking a rating level for a subcategory generates the appropriate formulation text",
+    "A preview panel shows the assembled complete assessment text",
+    "tauschfix page shows shared text blocks with filtering by subject, competency area, and level",
+    "Search functionality works for text content",
+    "Users can share personal blocks and import shared blocks",
+    "npm run build passes without errors"
+  ],
+  "verification": [
+    "Run npm run build and confirm it completes successfully with no TypeScript errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

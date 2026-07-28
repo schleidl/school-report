@@ -1,0 +1,25 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Implement Archiv (report archive) page with filtering and search, and Korrektur (correction workflow) page with status management, comments, and approval flow.",
+  "status": "pending",
+  "steps": [
+    "Implement src/app/archiv/page.tsx: (1) Show all reports with status 'approved' or 'archived'. (2) Filter controls: school year dropdown, class dropdown (populate from classes), semester selector (Halbjahr 1/2), student search. (3) Results displayed in a table showing student name, class, school year, semester, status, date. (4) Click on a report row to expand/view the full report content (entries per subject with ratings and text blocks, general comments). (5) Search input that filters by student name or report content text. (6) Show total count of archived reports.",
+    "Implement src/app/zeugnis/korrektur/page.tsx: (1) Show all reports with status 'submitted' or 'in_correction' (role-gated - only visible to schulleitung as already configured in Sidebar). (2) For each report, show student name, class, submission date. (3) Click to open a report for review - show the full report content. (4) Add correction comment form: select which field/subject the comment is about, write comment text, save via addCorrection from context. (5) Display existing corrections per report with resolved/unresolved status. (6) Action buttons: 'Zurueckweisen' (set status to 'in_correction'), 'Freigeben' (set status to 'approved'). (7) Teacher view: when a teacher opens their own report that is 'in_correction', they see the corrections and can mark them as resolved, then re-submit (set status to 'submitted'). (8) Archive button for approved reports (sets status to 'archived')."
+  ],
+  "acceptance_criteria": [
+    "Archiv page shows only approved/archived reports",
+    "Filters work for school year, class, semester, and student name",
+    "Reports can be expanded to view full content",
+    "Korrektur page shows submitted reports for review",
+    "Schulleitung can add correction comments to specific fields",
+    "Reports can be approved or rejected back to in_correction status",
+    "Status flow draft->submitted->in_correction->approved->archived works correctly",
+    "npm run build passes without errors"
+  ],
+  "verification": [
+    "Run npm run build and confirm it completes successfully with no TypeScript errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
