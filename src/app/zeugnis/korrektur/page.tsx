@@ -161,7 +161,7 @@ export default function KorrekturPage() {
       reportId,
       field: correctionField,
       comment: correctionComment.trim(),
-      authorId: "schulleitung",
+      authorId: currentRole,
       resolved: false,
     });
 

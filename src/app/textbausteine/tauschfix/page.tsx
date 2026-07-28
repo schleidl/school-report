@@ -17,7 +17,7 @@ import { COMPETENCY_AREAS, PERFORMANCE_LEVELS } from "@/lib/textbausteine";
 import { Share2, Download, Search, Users, User } from "lucide-react";
 
 export default function TauschfixPage() {
-  const { sharedTextBlocks, updateSharedTextBlock, addSharedTextBlock, subjects } =
+  const { sharedTextBlocks, updateSharedTextBlock, addSharedTextBlock, subjects, currentRole } =
     useAppContext();
 
   const [selectedSubject, setSelectedSubject] = useState<string>("alle");
@@ -91,7 +91,7 @@ export default function TauschfixPage() {
       subjectId: block.subjectId,
       level: block.level,
       text: block.text,
-      authorId: "current-user",
+      authorId: currentRole,
       schoolId: block.schoolId,
       isShared: false,
       category: block.category,
@@ -275,7 +275,7 @@ export default function TauschfixPage() {
                       {block.authorId && (
                         <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                           <User className="size-3" />
-                          {block.authorId === "current-user"
+                          {block.authorId === currentRole
                             ? "Eigener"
                             : block.authorId}
                         </span>

@@ -158,7 +158,7 @@ export default function KompetenzrasterPage() {
       });
     } else if (currentRating === 4) {
       // Clear rating
-      deleteCompetencyRating(studentId, competencyId);
+      deleteCompetencyRating(studentId, competencyId, selectedSemester);
     } else {
       // Cycle to next
       const nextRating = (currentRating + 1) as 1 | 2 | 3 | 4;

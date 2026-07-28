@@ -32,7 +32,7 @@ import {
 import { Plus, Copy, Trash2, X, Sparkles } from "lucide-react";
 
 export default function KlickfixPage() {
-  const { sharedTextBlocks, addSharedTextBlock, deleteSharedTextBlock } =
+  const { sharedTextBlocks, addSharedTextBlock, deleteSharedTextBlock, currentRole } =
     useAppContext();
 
   const [selectedSubject, setSelectedSubject] = useState("deutsch");
@@ -110,7 +110,7 @@ export default function KlickfixPage() {
       subjectId: selectedSubject,
       level: newBlockLevel,
       text: newBlockText.trim(),
-      authorId: "current-user",
+      authorId: currentRole,
       schoolId: "current-school",
       isShared: false,
       category: "",
