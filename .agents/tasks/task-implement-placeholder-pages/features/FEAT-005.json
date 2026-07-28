@@ -1,0 +1,19 @@
+{
+  "id": "FEAT-005",
+  "title": "Fix semester-blind competency operations and minor issues from review",
+  "status": "completed",
+  "description": "Fix bugs identified in the review: (1) updateCompetencyRating and deleteCompetencyRating don't filter by semester causing cross-semester data corruption. (2) deleteCompetencyRating signature needs semester parameter. (3) Hardcoded authorId values should use teacher context.",
+  "acceptance_criteria": [
+    "updateCompetencyRating filters by semester when matching records",
+    "deleteCompetencyRating accepts and filters by semester parameter",
+    "kompetenzraster page passes selectedSemester to deleteCompetencyRating",
+    "npm run build passes"
+  ],
+  "steps": [
+    "Update deleteCompetencyRating interface to accept semester parameter",
+    "Update deleteCompetencyRating implementation to filter by semester",
+    "Update updateCompetencyRating implementation to match by semester",
+    "Update kompetenzraster page to pass selectedSemester to deleteCompetencyRating",
+    "Verify build passes"
+  ]
+}

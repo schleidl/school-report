@@ -219,7 +219,7 @@ interface AppContextType {
   competencyRatings: StudentCompetencyRating[];
   addCompetencyRating: (rating: StudentCompetencyRating) => void;
   updateCompetencyRating: (rating: StudentCompetencyRating) => void;
-  deleteCompetencyRating: (studentId: string, competencyId: string) => void;
+  deleteCompetencyRating: (studentId: string, competencyId: string, semester: string) => void;
 
   // Grade Entries
   gradeEntries: GradeEntry[];
@@ -453,14 +453,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const updateCompetencyRating = useCallback((rating: StudentCompetencyRating) => {
     competencyRatingsStore.set((prev) =>
       prev.map((r) =>
-        r.studentId === rating.studentId && r.competencyId === rating.competencyId ? rating : r
+        r.studentId === rating.studentId && r.competencyId === rating.competencyId && r.semester === rating.semester ? rating : r
       )
     );
   }, []);
 
-  const deleteCompetencyRating = useCallback((studentId: string, competencyId: string) => {
+  const deleteCompetencyRating = useCallback((studentId: string, competencyId: string, semester: string) => {
     competencyRatingsStore.set((prev) =>
-      prev.filter((r) => !(r.studentId === studentId && r.competencyId === competencyId))
+      prev.filter((r) => !(r.studentId === studentId && r.competencyId === competencyId && r.semester === semester))
     );
   }, []);
 

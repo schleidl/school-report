@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Expand textbausteine.ts with comprehensive text blocks (10-15 per subject across all levels) organized by competency areas, then implement klickfix page with subject selection, competency area filtering, level-based organization, click-to-add functionality, and custom text block creation.",
+  "status": "completed",
+  "steps": [
+    "Expand src/lib/textbausteine.ts: Add a 'competencyArea' field to the Textbaustein interface. Add COMPETENCY_AREAS constant mapping each subject to its areas (e.g., Deutsch: Lesen, Schreiben, Sprechen/Zuhoeren, Sprachgebrauch; Mathematik: Zahlen/Operationen, Geometrie, Groessen/Messen, Sachaufgaben; etc.). Expand TEXTBAUSTEINE array to have 10-15 blocks per subject distributed across levels and competency areas. Add helper function getTextbausteineBySubjectAndArea.",
+    "Implement src/app/textbausteine/klickfix/page.tsx: Full page with (1) subject selector dropdown at top, (2) competency area filter tabs/buttons, (3) text blocks displayed in columns/sections by performance level (sehr gut, gut, befriedigend, ausreichend), (4) clicking a block appends it to a textarea at the bottom, (5) textarea shows composed text that can be copied, (6) ability to clear/remove blocks from the composed text.",
+    "Add custom text block creation: A form section (or dialog) where teachers can create their own text blocks by specifying subject, competency area, performance level, and text. Store custom blocks using the SharedTextBlock type via addSharedTextBlock from context (with isShared=false for personal blocks). Show personal blocks in the klickfix view alongside the built-in ones, visually distinguished."
+  ],
+  "acceptance_criteria": [
+    "textbausteine.ts has at least 10-15 blocks per subject across all 4 performance levels",
+    "Each block has a competencyArea field matching the subject's competency areas",
+    "klickfix page lets user select a subject and see blocks organized by competency area and level",
+    "Clicking a block adds its text to a composing textarea",
+    "Teachers can create custom text blocks that persist via localStorage",
+    "npm run build passes without errors"
+  ],
+  "verification": [
+    "Run npm run build and confirm it completes successfully with no TypeScript errors"
+  ],
+  "blocked_reason": null,
+  "findings": "Build and lint pass cleanly. DialogTrigger uses render prop pattern. Select uses value/onValueChange. Personal blocks stored via addSharedTextBlock with isShared=false."
+}
